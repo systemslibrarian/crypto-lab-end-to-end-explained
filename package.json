@@ -17,7 +17,7 @@
     "reading:write": "node scripts/reading-sync.mjs write"
   },
   "dependencies": {
-    "@noble/curves": "2.5.1"
+    "@noble/curves": "2.5.2"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

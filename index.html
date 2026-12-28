@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <script>
+      // Dark is the only theme. Pin it before first paint, and overwrite any
+      // 'light' a visitor stored back when the header carried a theme toggle.
+      (function () {
+        try {
+          localStorage.setItem('theme', 'dark');
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', 'dark');
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A beginner lab on end-to-end encryption: sends one message three ways and lets you try to open it as each person along the route, with real X25519, HKDF-SHA-256 and AES-256-GCM." />
+    <!-- No web fonts on purpose: they load when a weight is first used, which would be a
+         network request after the page has loaded. e2e/claims.spec.ts tests that there is none. -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✉️</text></svg>"
+    />
+    <title>Who Can Read This — crypto-lab</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Skip to lab</a>
+    <header class="cl-topbar" role="banner">
+      <a class="cl-brand" href="https://crypto-lab.systemslibrarian.dev/">CRYPTO LAB</a>
+      <span class="cl-divider" aria-hidden="true">/</span>
+      <span class="cl-lab-name">WHO CAN READ THIS</span>
+      <nav class="cl-nav" aria-label="Lab links">
+        <a href="https://github.com/systemslibrarian/crypto-lab-end-to-end-explained">SOURCE</a>
+        <a href="#further-reading">SOURCES</a>
+      </nav>
+    </header>
+    <!-- One content column: <main> (the lesson, mounted by src/main.ts), then Further reading,
+         Related demos and the verse, outside <main> in the same column. -->
+    <div class="page-column">
+      <main id="app"></main>
+<!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>How people picture encryption (Steps 1 to 3).</strong> Justin Wu, Daniel Zappala. When is a Tree Really a Truck? Exploring Mental Models of Encryption. Fourteenth Symposium on Usable Privacy and Security (SOUPS 2018), pp. 395–409, 2018. <a href="https://www.usenix.org/conference/soups2018/presentation/wu" target="_blank" rel="noopener noreferrer">official USENIX page (no DOI)</a>. In interviews with 19 people in the United States, most pictured encryption as a lock with one shared key, and many did not think about who else could hold it. That is why this page asks who holds the key before it says anything about how the lock works. The group was small, so read it as a source of ideas and not as a survey.</li>
+      <li><strong>What people believe about message companies (Steps 2 and 3).</strong> Ruba Abu-Salma, M. Angela Sasse, Joseph Bonneau, Anastasia Danilova, Alena Naiakshina, Matthew Smith. Obstacles to the Adoption of Secure Communication Tools. 2017 IEEE Symposium on Security and Privacy (SP), pp. 137–153, 2017. <a href="https://doi.org/10.1109/SP.2017.65" target="_blank" rel="noopener noreferrer">doi:10.1109/SP.2017.65</a>. Of 60 people interviewed, 54 thought the company that runs an app can get at every message, whichever app it is. For some apps that is wrong, and Step 3 lets you try it. The authors say explanations should start from a threat people care about, which is why this page starts with who can read the message. Few cultures were covered.</li>
+      <li><strong>What helps newcomers (Steps 2 to 4).</strong> Wei Bai, Michael Pearson, Patrick Gage Kelley, Michelle L. Mazurek. Improving Non-Experts’ Understanding of End-to-End Encryption: An Exploratory Study. 2020 IEEE European Symposium on Security and Privacy Workshops (EuroS&amp;PW), pp. 210–219, 2020. <a href="https://doi.org/10.1109/EuroSPW51379.2020.00036" target="_blank" rel="noopener noreferrer">doi:10.1109/EuroSPW51379.2020.00036</a>. Twenty-five people tried different explanations. They found what is protected, and what is not, more useful than how it works, and some were surprised that a message company could read their messages. Steps 2 and 4 come from that. The group was small, young and well educated.</li>
+      <li><strong>When the key belongs to the wrong person (What this does not promise).</strong> Mashari Alatawi, Nitesh Saxena. SoK: An Analysis of End-to-End Encryption and Authentication Ceremonies in Secure Messaging Systems. 16th ACM Conference on Security and Privacy in Wireless and Mobile Networks (WiSec ’23), pp. 187–201, 2023. <a href="https://doi.org/10.1145/3558482.3581773" target="_blank" rel="noopener noreferrer">doi:10.1145/3558482.3581773</a>. Compares popular end-to-end encrypted apps and concludes that, until two people check each other’s keys, somebody who can swap a key could read their messages. That is the second limit listed on this page.</li>
+      <li><strong>The key agreement (Show the working).</strong> A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016. <a href="https://doi.org/10.17487/RFC7748" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC7748</a>. Defines X25519, which Steps 2 and 3 use to make a key for one person. Section 6.1 has the example this lab is tested against.</li>
+      <li><strong>Turning a shared secret into a key (Show the working).</strong> H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010. <a href="https://doi.org/10.17487/RFC5869" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC5869</a>. Defines the step between the shared secret and the encryption key. Appendix A.2 is one of this lab’s tests.</li>
+      <li><strong>The lock itself (Show the working).</strong> M J Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, National Institute of Standards and Technology, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. Section 7.2 says that a message which fails its check gives back only a failure, never part of the text. That is why the café and the company get nothing at all in Step 3.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-https-padlock/">HTTPS Padlock</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-agreeing-in-public/">Agreeing in Public</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-key-mirror/">Key Mirror</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-x3dh-wire/">X3DH Wire</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-encrochat/">Encrochat</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+      <footer class="scripture-footer">
+        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

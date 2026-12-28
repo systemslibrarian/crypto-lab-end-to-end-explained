@@ -1,0 +1,44 @@
+[
+  {
+    "break": "Step 3 locks for the company instead of Maya",
+    "file": "src/route/route.ts",
+    "find": "maya: maya.publicKey }[lockedFor]",
+    "replace": "maya: company.publicKey }[lockedFor]",
+    "test": "who can read locked for maya"
+  },
+  {
+    "break": "the company object is also given Maya's private key",
+    "file": "src/route/route.ts",
+    "find": "  const recipient = {",
+    "replace": "  Object.assign(company, { spare: maya.belongings() })\n  const recipient = {",
+    "test": "company never holds it in Step 3 the company has neither"
+  },
+  {
+    "break": "a failed decryption returns the scrambled bytes as if they were a message",
+    "file": "src/crypto/lock.ts",
+    "find": "  } catch {\n    return null\n  }\n}\n\nexport async function lockFor",
+    "replace": "  } catch {\n    return box\n  }\n}\n\nexport async function lockFor",
+    "test": "changed message"
+  },
+  {
+    "break": "the key derivation ignores the recipient's public key",
+    "file": "src/crypto/lock.ts",
+    "find": "concat(toBytes(LABEL), oneTimePublic, recipientPublic)",
+    "replace": "concat(toBytes(LABEL), oneTimePublic, recipientPublic.slice(32))",
+    "test": "hkdf binding"
+  },
+  {
+    "break": "the note drops the receiver",
+    "file": "src/route/route.ts",
+    "find": "      to: envelope.to,",
+    "replace": "      to: '',",
+    "test": "sender, receiver, time and length are noted"
+  },
+  {
+    "break": "the one-time key is reused for every message",
+    "file": "src/crypto/lock.ts",
+    "find": "  const oneTime = newKeyPair()\n",
+    "replace": "  const oneTime = ((globalThis as { once?: KeyPair }).once ??= newKeyPair())\n",
+    "test": "never uses the same one-time key"
+  }
+]

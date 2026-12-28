@@ -1,0 +1,58 @@
+[
+  {
+    "label": "How people picture encryption (Steps 1 to 3)",
+    "citation": "Justin Wu, Daniel Zappala. When is a Tree Really a Truck? Exploring Mental Models of Encryption. Fourteenth Symposium on Usable Privacy and Security (SOUPS 2018), pp. 395–409, 2018.",
+    "officialSource": "https://www.usenix.org/conference/soups2018/presentation/wu",
+    "noDoiReason": "USENIX publishes this paper without a DOI",
+    "linkLabel": "official USENIX page (no DOI)",
+    "catalogId": "CL21249",
+    "checkedUtc": "2026-12-28",
+    "note": "In interviews with 19 people in the United States, most pictured encryption as a lock with one shared key, and many did not think about who else could hold it. That is why this page asks who holds the key before it says anything about how the lock works. The group was small, so read it as a source of ideas and not as a survey."
+  },
+  {
+    "label": "What people believe about message companies (Steps 2 and 3)",
+    "citation": "Ruba Abu-Salma, M. Angela Sasse, Joseph Bonneau, Anastasia Danilova, Alena Naiakshina, Matthew Smith. Obstacles to the Adoption of Secure Communication Tools. 2017 IEEE Symposium on Security and Privacy (SP), pp. 137–153, 2017.",
+    "doi": "10.1109/SP.2017.65",
+    "catalogId": "CL30229",
+    "checkedUtc": "2026-12-28",
+    "note": "Of 60 people interviewed, 54 thought the company that runs an app can get at every message, whichever app it is. For some apps that is wrong, and Step 3 lets you try it. The authors say explanations should start from a threat people care about, which is why this page starts with who can read the message. Few cultures were covered."
+  },
+  {
+    "label": "What helps newcomers (Steps 2 to 4)",
+    "citation": "Wei Bai, Michael Pearson, Patrick Gage Kelley, Michelle L. Mazurek. Improving Non-Experts’ Understanding of End-to-End Encryption: An Exploratory Study. 2020 IEEE European Symposium on Security and Privacy Workshops (EuroS&PW), pp. 210–219, 2020.",
+    "doi": "10.1109/EuroSPW51379.2020.00036",
+    "catalogId": "CL30232",
+    "checkedUtc": "2026-12-28",
+    "note": "Twenty-five people tried different explanations. They found what is protected, and what is not, more useful than how it works, and some were surprised that a message company could read their messages. Steps 2 and 4 come from that. The group was small, young and well educated."
+  },
+  {
+    "label": "When the key belongs to the wrong person (What this does not promise)",
+    "citation": "Mashari Alatawi, Nitesh Saxena. SoK: An Analysis of End-to-End Encryption and Authentication Ceremonies in Secure Messaging Systems. 16th ACM Conference on Security and Privacy in Wireless and Mobile Networks (WiSec ’23), pp. 187–201, 2023.",
+    "doi": "10.1145/3558482.3581773",
+    "catalogId": "CL38562",
+    "checkedUtc": "2026-12-28",
+    "note": "Compares popular end-to-end encrypted apps and concludes that, until two people check each other’s keys, somebody who can swap a key could read their messages. That is the second limit listed on this page."
+  },
+  {
+    "label": "The key agreement (Show the working)",
+    "citation": "A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
+    "doi": "10.17487/RFC7748",
+    "catalogId": "CL18696",
+    "checkedUtc": "2026-12-28",
+    "note": "Defines X25519, which Steps 2 and 3 use to make a key for one person. Section 6.1 has the example this lab is tested against."
+  },
+  {
+    "label": "Turning a shared secret into a key (Show the working)",
+    "citation": "H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010.",
+    "doi": "10.17487/RFC5869",
+    "checkedUtc": "2026-12-28",
+    "note": "Defines the step between the shared secret and the encryption key. Appendix A.2 is one of this lab’s tests."
+  },
+  {
+    "label": "The lock itself (Show the working)",
+    "citation": "M J Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, National Institute of Standards and Technology, 2007.",
+    "doi": "10.6028/NIST.SP.800-38D",
+    "checkedUtc": "2026-12-28",
+    "note": "Section 7.2 says that a message which fails its check gives back only a failure, never part of the text. That is why the café and the company get nothing at all in Step 3."
+  }
+]

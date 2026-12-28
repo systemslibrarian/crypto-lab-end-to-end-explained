@@ -1,0 +1,168 @@
+{
+  "comment": "Each entry breaks the code that decides an outcome, never the label. scripts/mutate.mjs applies and judges them.",
+  "mutations": {
+    "locks-for-the-company-in-step-3": {
+      "file": "src/route/route.ts",
+      "find": "maya: maya.publicKey }[lockedFor]",
+      "replace": "maya: company.publicKey }[lockedFor]",
+      "why": "Step 3 is locked for the wrong person, which is what a false key would do.",
+      "kills": {
+        "s3-company": {
+          "test": "step 3: locked for Maya, only Maya reads it",
+          "claim": {
+            "contains": "Can’t read it.",
+            "absent": "surprise",
+            "result": "good"
+          }
+        },
+        "still-knows": {
+          "test": "step 4: the notes give the length of every message, and the last one unread",
+          "claim": {
+            "contains": [
+              "can’t read your last message",
+              "still knows that you wrote to Maya, when, and how long"
+            ],
+            "result": "plain"
+          }
+        }
+      }
+    },
+    "plain-messages-do-not-open": {
+      "file": "src/route/route.ts",
+      "find": "return body.kind === 'plain' ? body.bytes :",
+      "replace": "return body.kind === 'plain' ? null :",
+      "why": "With no lock there is nothing to stop anybody reading.",
+      "kills": {
+        "s1-wifi": {
+          "test": "step 1: with no lock, all three can read it",
+          "claim": {
+            "contains": [
+              "Can read it:",
+              "“The surprise party is Friday at six.”"
+            ],
+            "result": "plain"
+          }
+        },
+        "s1-company": {
+          "test": "step 1: with no lock, all three can read it",
+          "claim": {
+            "contains": [
+              "Can read it:",
+              "“The surprise party is Friday at six.”"
+            ],
+            "result": "plain"
+          }
+        },
+        "s1-maya": {
+          "test": "step 1: with no lock, all three can read it",
+          "claim": {
+            "contains": [
+              "Can read it:",
+              "“The surprise party is Friday at six.”"
+            ],
+            "result": "plain"
+          }
+        }
+      }
+    },
+    "opens-with-a-stranger-s-key": {
+      "file": "src/route/route.ts",
+      "find": "openWith(this.#keys, body.locked)",
+      "replace": "openWith(newKeyPair(), body.locked)",
+      "why": "Each person must use their own key, or the right people are refused too.",
+      "kills": {
+        "s2-company": {
+          "test": "step 2: locked for the company, the company reads it and the café does not",
+          "claim": {
+            "contains": [
+              "Can read it:",
+              "“The surprise party is Friday at six.”"
+            ],
+            "result": "plain"
+          }
+        },
+        "s2-maya": {
+          "test": "step 2: locked for the company, the company reads it and the café does not",
+          "claim": {
+            "contains": [
+              "Can read it:",
+              "“The surprise party is Friday at six.”"
+            ],
+            "result": "plain"
+          }
+        },
+        "s3-maya": {
+          "test": "step 3: locked for Maya, only Maya reads it",
+          "claim": {
+            "contains": [
+              "Can read it:",
+              "“The surprise party is Friday at six.”"
+            ],
+            "result": "plain"
+          }
+        }
+      }
+    },
+    "failed-tag-check-ignored": {
+      "file": "src/crypto/lock.ts",
+      "find": "  } catch {\n    return null\n  }\n}\n\nexport async function lockFor",
+      "replace": "  } catch {\n    return box\n  }\n}\n\nexport async function lockFor",
+      "why": "A failed decryption has to give nothing back.",
+      "kills": {
+        "s2-wifi": {
+          "test": "step 2: locked for the company, the company reads it and the café does not",
+          "claim": {
+            "contains": "Can’t read it.",
+            "absent": "surprise",
+            "result": "good"
+          }
+        },
+        "s3-wifi": {
+          "test": "step 3: locked for Maya, only Maya reads it",
+          "claim": {
+            "contains": "Can’t read it.",
+            "absent": "surprise",
+            "result": "good"
+          }
+        }
+      }
+    },
+    "length-counts-the-tag": {
+      "file": "src/route/route.ts",
+      "find": "body.locked.box.length - TAG_BYTES",
+      "replace": "body.locked.box.length",
+      "why": "The length is worked out from what arrived, less the 16-byte tag.",
+      "kills": {
+        "note-length-2": {
+          "test": "step 4: the notes give the length of every message, and the last one unread",
+          "claim": {
+            "text": "36 letters and spaces",
+            "value": "36"
+          }
+        },
+        "note-length-3": {
+          "test": "step 4: the notes give the length of every message, and the last one unread",
+          "claim": {
+            "text": "36 letters and spaces",
+            "value": "36"
+          }
+        }
+      }
+    },
+    "plain-length-off-by-one": {
+      "file": "src/route/route.ts",
+      "find": "body.kind === 'plain' ? body.bytes.length :",
+      "replace": "body.kind === 'plain' ? body.bytes.length + 1 :",
+      "why": "The same length, for the message that was not locked.",
+      "kills": {
+        "note-length-1": {
+          "test": "step 4: the notes give the length of every message, and the last one unread",
+          "claim": {
+            "text": "36 letters and spaces",
+            "value": "36"
+          }
+        }
+      }
+    }
+  }
+}

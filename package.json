@@ -1,0 +1,30 @@
+{
+  "name": "crypto-lab-end-to-end-explained",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run reading:check && tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:a11y": "playwright test",
+    "test:verdicts": "playwright test e2e/verdicts.spec.ts e2e/verdict-coverage.spec.ts e2e/claims.spec.ts",
+    "mutate": "node scripts/mutate.mjs",
+    "test:mutation": "node scripts/mutate-unit.mjs && node scripts/mutate.mjs run",
+    "reading:check": "node scripts/reading-sync.mjs check",
+    "reading:write": "node scripts/reading-sync.mjs write"
+  },
+  "dependencies": {
+    "@noble/curves": "2.5.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.0.0"
+  }
+}

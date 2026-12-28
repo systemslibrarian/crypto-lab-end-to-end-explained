@@ -1,0 +1,114 @@
+{
+  "checkedUtc": "2026-12-28T18:49:22.591159+00:00",
+  "scope": "Bibliographic DOI, author, year and page checks against Crossref for every DOI in src/reading.json. Works without a DOI are linked to their official page instead.",
+  "records": [
+    {
+      "doi": "10.1109/SP.2017.65",
+      "crossrefDoi": "10.1109/sp.2017.65",
+      "title": "Obstacles to the Adoption of Secure Communication Tools",
+      "authors": [
+        "Ruba Abu-Salma",
+        "M. Angela Sasse",
+        "Joseph Bonneau",
+        "Anastasia Danilova",
+        "Alena Naiakshina",
+        "Matthew Smith"
+      ],
+      "year": 2017,
+      "publisher": "IEEE",
+      "crossrefPages": "137-153",
+      "container": "2017 IEEE Symposium on Security and Privacy (SP)",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/SP.2017.65",
+      "catalogId": "CL30229",
+      "citation": "Ruba Abu-Salma, M. Angela Sasse, Joseph Bonneau, Anastasia Danilova, Alena Naiakshina, Matthew Smith. Obstacles to the Adoption of Secure Communication Tools. 2017 IEEE Symposium on Security and Privacy (SP), pp. 137–153, 2017.",
+      "checkedUtc": "2026-12-28T18:49:07.856447+00:00"
+    },
+    {
+      "doi": "10.1109/EuroSPW51379.2020.00036",
+      "crossrefDoi": "10.1109/eurospw51379.2020.00036",
+      "title": "Improving Non-Experts’ Understanding of End-to-End Encryption: An Exploratory Study",
+      "authors": [
+        "Wei Bai",
+        "Michael Pearson",
+        "Patrick Gage Kelley",
+        "Michelle L. Mazurek"
+      ],
+      "year": 2020,
+      "publisher": "IEEE",
+      "crossrefPages": "210-219",
+      "container": "2020 IEEE European Symposium on Security and Privacy Workshops (EuroS&amp;PW)",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/EuroSPW51379.2020.00036",
+      "catalogId": "CL30232",
+      "citation": "Wei Bai, Michael Pearson, Patrick Gage Kelley, Michelle L. Mazurek. Improving Non-Experts’ Understanding of End-to-End Encryption: An Exploratory Study. 2020 IEEE European Symposium on Security and Privacy Workshops (EuroS&PW), pp. 210–219, 2020.",
+      "checkedUtc": "2026-12-28T18:49:09.468047+00:00"
+    },
+    {
+      "doi": "10.1145/3558482.3581773",
+      "crossrefDoi": "10.1145/3558482.3581773",
+      "title": "SoK: An Analysis of End-to-End Encryption and Authentication Ceremonies in Secure Messaging Systems",
+      "authors": [
+        "Mashari Alatawi",
+        "Nitesh Saxena"
+      ],
+      "year": 2023,
+      "publisher": "ACM",
+      "crossrefPages": "187-201",
+      "container": "Proceedings of the 16th ACM Conference on Security and Privacy in Wireless and Mobile Networks",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/3558482.3581773",
+      "catalogId": "CL38562",
+      "citation": "Mashari Alatawi, Nitesh Saxena. SoK: An Analysis of End-to-End Encryption and Authentication Ceremonies in Secure Messaging Systems. 16th ACM Conference on Security and Privacy in Wireless and Mobile Networks (WiSec ’23), pp. 187–201, 2023.",
+      "checkedUtc": "2026-12-28T18:49:11.113954+00:00"
+    },
+    {
+      "doi": "10.17487/RFC7748",
+      "crossrefDoi": "10.17487/rfc7748",
+      "title": "Elliptic Curves for Security",
+      "authors": [
+        "A. Langley",
+        "M. Hamburg",
+        "S. Turner"
+      ],
+      "year": 2016,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "container": null,
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC7748",
+      "catalogId": "CL18696",
+      "citation": "A. Langley, M. Hamburg, S. Turner. Elliptic Curves for Security. RFC 7748, RFC Editor, 2016.",
+      "checkedUtc": "2026-12-28T18:49:12.741744+00:00"
+    },
+    {
+      "doi": "10.17487/RFC5869",
+      "crossrefDoi": "10.17487/rfc5869",
+      "title": "HMAC-based Extract-and-Expand Key Derivation Function (HKDF)",
+      "authors": [
+        "H. Krawczyk",
+        "P. Eronen"
+      ],
+      "year": 2010,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "container": null,
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC5869",
+      "catalogId": null,
+      "citation": "H. Krawczyk, P. Eronen. HMAC-based Extract-and-Expand Key Derivation Function (HKDF). RFC 5869, RFC Editor, 2010.",
+      "checkedUtc": "2026-12-28T18:49:19.474333+00:00"
+    },
+    {
+      "doi": "10.6028/NIST.SP.800-38D",
+      "crossrefDoi": "10.6028/nist.sp.800-38d",
+      "title": "Recommendation for block cipher modes of operation :",
+      "authors": [
+        "M J Dworkin"
+      ],
+      "year": 2007,
+      "publisher": "National Institute of Standards and Technology",
+      "crossrefPages": null,
+      "container": null,
+      "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.SP.800-38D",
+      "catalogId": null,
+      "citation": "M J Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, National Institute of Standards and Technology, 2007.",
+      "checkedUtc": "2026-12-28T18:49:21.090955+00:00"
+    }
+  ]
+}

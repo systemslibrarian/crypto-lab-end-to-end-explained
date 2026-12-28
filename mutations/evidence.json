@@ -1,0 +1,118 @@
+{
+  "generatedBy": "scripts/mutate.mjs run",
+  "note": "Machine-written from the run it reports. Do not hand-edit; re-run instead.",
+  "commit": "76a2417cff9610b82b0723fa14784a2977a79358",
+  "ranAt": "2026-12-28T19:20:06.019Z",
+  "suite": "npx playwright test e2e/verdicts.spec.ts e2e/claims.spec.ts e2e/verdict-coverage.spec.ts --reporter=list --retries=0",
+  "baselineTestsPassed": "16",
+  "observed": [
+    {
+      "id": "locks-for-the-company-in-step-3",
+      "verdict": "KILLED",
+      "file": "src/route/route.ts",
+      "markers": [
+        "s3-company",
+        "still-knows"
+      ],
+      "baselineHash": "14e3029f9cf8",
+      "mutatedHash": "574be8d07a68",
+      "restoredHash": "14e3029f9cf8",
+      "failingTests": [
+        "e2e/claims.spec.ts:25:1 › the scrambled letters on a card are the real encrypted message",
+        "e2e/claims.spec.ts:53:1 › sending again clears the old results and makes a new lock",
+        "e2e/claims.spec.ts:74:1 › negative claim: with everything working, the company still knows who, to whom, when and how long",
+        "e2e/verdict-coverage.spec.ts:155:1 › every recorded mutation still applies to the source it names",
+        "e2e/verdicts.spec.ts:32:1 › step 3: locked for Maya, only Maya reads it",
+        "e2e/verdicts.spec.ts:40:1 › step 4: the notes give the length of every message, and the last one unread"
+      ]
+    },
+    {
+      "id": "plain-messages-do-not-open",
+      "verdict": "KILLED",
+      "file": "src/route/route.ts",
+      "markers": [
+        "s1-wifi",
+        "s1-company",
+        "s1-maya"
+      ],
+      "baselineHash": "14e3029f9cf8",
+      "mutatedHash": "829fb6f121ce",
+      "restoredHash": "14e3029f9cf8",
+      "failingTests": [
+        "e2e/verdict-coverage.spec.ts:155:1 › every recorded mutation still applies to the source it names",
+        "e2e/verdicts.spec.ts:18:1 › step 1: with no lock, all three can read it"
+      ]
+    },
+    {
+      "id": "opens-with-a-stranger-s-key",
+      "verdict": "KILLED",
+      "file": "src/route/route.ts",
+      "markers": [
+        "s2-company",
+        "s2-maya",
+        "s3-maya"
+      ],
+      "baselineHash": "14e3029f9cf8",
+      "mutatedHash": "7fdd0fd5d264",
+      "restoredHash": "14e3029f9cf8",
+      "failingTests": [
+        "e2e/claims.spec.ts:74:1 › negative claim: with everything working, the company still knows who, to whom, when and how long",
+        "e2e/verdict-coverage.spec.ts:155:1 › every recorded mutation still applies to the source it names",
+        "e2e/verdicts.spec.ts:24:1 › step 2: locked for the company, the company reads it and the café does not",
+        "e2e/verdicts.spec.ts:32:1 › step 3: locked for Maya, only Maya reads it"
+      ]
+    },
+    {
+      "id": "failed-tag-check-ignored",
+      "verdict": "KILLED",
+      "file": "src/crypto/lock.ts",
+      "markers": [
+        "s2-wifi",
+        "s3-wifi"
+      ],
+      "baselineHash": "14e3029f9cf8",
+      "mutatedHash": "59400617f7f1",
+      "restoredHash": "14e3029f9cf8",
+      "failingTests": [
+        "e2e/claims.spec.ts:25:1 › the scrambled letters on a card are the real encrypted message",
+        "e2e/claims.spec.ts:53:1 › sending again clears the old results and makes a new lock",
+        "e2e/claims.spec.ts:74:1 › negative claim: with everything working, the company still knows who, to whom, when and how long",
+        "e2e/verdict-coverage.spec.ts:155:1 › every recorded mutation still applies to the source it names",
+        "e2e/verdicts.spec.ts:24:1 › step 2: locked for the company, the company reads it and the café does not",
+        "e2e/verdicts.spec.ts:32:1 › step 3: locked for Maya, only Maya reads it",
+        "e2e/verdicts.spec.ts:40:1 › step 4: the notes give the length of every message, and the last one unread"
+      ]
+    },
+    {
+      "id": "length-counts-the-tag",
+      "verdict": "KILLED",
+      "file": "src/route/route.ts",
+      "markers": [
+        "note-length-2",
+        "note-length-3"
+      ],
+      "baselineHash": "14e3029f9cf8",
+      "mutatedHash": "7410142dda0a",
+      "restoredHash": "14e3029f9cf8",
+      "failingTests": [
+        "e2e/verdict-coverage.spec.ts:155:1 › every recorded mutation still applies to the source it names",
+        "e2e/verdicts.spec.ts:40:1 › step 4: the notes give the length of every message, and the last one unread"
+      ]
+    },
+    {
+      "id": "plain-length-off-by-one",
+      "verdict": "KILLED",
+      "file": "src/route/route.ts",
+      "markers": [
+        "note-length-1"
+      ],
+      "baselineHash": "14e3029f9cf8",
+      "mutatedHash": "1d80a23cf52d",
+      "restoredHash": "14e3029f9cf8",
+      "failingTests": [
+        "e2e/verdict-coverage.spec.ts:155:1 › every recorded mutation still applies to the source it names",
+        "e2e/verdicts.spec.ts:40:1 › step 4: the notes give the length of every message, and the last one unread"
+      ]
+    }
+  ]
+}

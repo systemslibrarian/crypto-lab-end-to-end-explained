@@ -115,11 +115,13 @@ if (unknown.length) {
   process.exit(2)
 }
 
+// The records these two scripts write are not source, so one script's record must not stop the other.
+const EVIDENCE = ['mutations/UNIT-EVIDENCE.md', 'mutations/EVIDENCE.md', 'mutations/evidence.json']
 const git = (...a) => execFileSync('git', ['-C', root, ...a], { encoding: 'utf8' }).trim()
 
 // `git archive HEAD` cannot see uncommitted work, so a dirty tree would produce
 // results about a tree nobody has.
-const dirty = git('status', '--porcelain', '--untracked-files=no')
+const dirty = git('status', '--porcelain', '--untracked-files=no', '--', '.', ...EVIDENCE.map((file) => `:!${file}`))
 if (dirty && !process.env.MUTATION_ALLOW_DIRTY) {
   console.error('Refusing to run: uncommitted changes to tracked files.\n')
   console.error(dirty)

@@ -14,8 +14,10 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../', import.meta.url)).replace(/\/$/, '')
 const list = JSON.parse(readFileSync(join(root, 'mutations/unit-mutations.json'), 'utf8'))
+// The records these two scripts write are not source, so one script's record must not stop the other.
+const EVIDENCE = ['mutations/UNIT-EVIDENCE.md', 'mutations/EVIDENCE.md', 'mutations/evidence.json']
 const git = (...args) => execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' }).trim()
-if (git('status', '--porcelain', '--untracked-files=no')) {
+if (git('status', '--porcelain', '--untracked-files=no', '--', '.', ...EVIDENCE.map((file) => `:!${file}`))) {
   console.error('Refusing to run: commit first. The isolated tree is archived from HEAD.')
   process.exit(2)
 }

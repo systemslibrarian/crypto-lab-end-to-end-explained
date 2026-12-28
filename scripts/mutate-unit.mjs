@@ -38,8 +38,11 @@ const hash = () => {
   return h.digest('hex').slice(0, 12)
 }
 const suite = () => {
-  const { ok, out } = run('npx vitest run --reporter=json')
-  const report = JSON.parse(out.slice(out.indexOf('{"')).split('\n')[0])
+  const file = join(tree, 'unit-report.json')
+  rmSync(file, { force: true })
+  const { ok } = run(`npx vitest run --reporter=json --outputFile=${file}`)
+  // Deleted first and read after, so a run that never started cannot be read as the one before it.
+  const report = JSON.parse(readFileSync(file, 'utf8'))
   const tests = report.testResults.flatMap((file) => file.assertionResults)
   return { ok, passed: tests.filter((t) => t.status === 'passed').length, failed: tests.filter((t) => t.status === 'failed').map((t) => t.fullName) }
 }

@@ -130,7 +130,7 @@
     "length-counts-the-tag": {
       "file": "src/route/route.ts",
       "find": "body.locked.box.length - TAG_BYTES",
-      "replace": "body.locked.box.length",
+      "replace": "body.locked.box.length + TAG_BYTES",
       "why": "The length is worked out from what arrived, less the 16-byte tag.",
       "kills": {
         "note-length-2": {

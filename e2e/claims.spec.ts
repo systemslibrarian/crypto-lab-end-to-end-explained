@@ -99,7 +99,7 @@ test('fail closed: with no WebCrypto the buttons are off and the page says so', 
   for (const id of ['#s1-send', '#s2-send', '#s3-send', '#s4-show']) await expect(page.locator(id)).toBeDisabled()
 })
 
-test('nothing is sent over the network after the page loads, and nothing is stored', async ({ page }) => {
+test('nothing is sent over the network after the page loads, and only the theme is stored', async ({ page }) => {
   await page.waitForLoadState('networkidle')
   const requests: string[] = []
   page.on('request', (request) => requests.push(request.url()))

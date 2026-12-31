@@ -43,7 +43,7 @@ Three questions, the limits, and a closed "Show the working" with the real names
 https://systemslibrarian.github.io/crypto-lab-end-to-end-explained/
 
 Send the message in Steps 1 to 3, try to open it as each person, then open the company's notes. Everything runs in your
-browser. Nothing is sent anywhere and nothing is stored.
+browser. Nothing is sent anywhere; the only thing stored is the fixed dark-theme setting.
 
 ## What Can Go Wrong
 
